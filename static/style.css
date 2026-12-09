@@ -1,0 +1,65 @@
+/* Shared styles for the message board. */
+body {
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1rem;
+    color: #1a1a1a;
+    background: #faf9f7;
+    line-height: 1.5;
+}
+
+header h1 {
+    color: #8c1515;
+    margin-bottom: 0.25rem;
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #8c1515;
+    margin-bottom: 1.25rem;
+}
+
+nav a {
+    color: #8c1515;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.banner {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    margin-bottom: 1.25rem;
+}
+
+article {
+    background: #ffffff;
+    border: 1px solid #e3e0da;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+article .body {
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+}
+
+article .meta {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0;
+}
+
+article .author {
+    font-weight: 600;
+    color: #8c1515;
+}
