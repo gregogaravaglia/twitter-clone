@@ -3,11 +3,7 @@ is a board for CMC students to make posts.
 
 Render site: https://twitter-clone-02p5.onrender.com/search?q=&author=gg
 
-Features:
-| edit and delete posts
-| profiles
-| search
-| pagination /extra
+Features: edit and delete posts, profiles, search, and pagination (extra)
 
 Commands
 Install dependencies:
