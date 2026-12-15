@@ -3,8 +3,6 @@
 {% block content %}
 <h2>Latest messages</h2>
 
-<img src="{{ url_for('static', path='logo.svg') }}" alt="CMC Community Board logo" class="banner">
-
 {% for message in messages %}
 {% include "_post.html" %}
 {% endfor %}
