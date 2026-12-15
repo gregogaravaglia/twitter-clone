@@ -25,6 +25,5 @@ python -m pytest
 Sample accounts and posts:
 
 schema.sql creates the demo data whenever the database is missing, so a Render reset recreates it automatically when the server starts. To recreate it locally, delete social.db and run python db_create.py.
-
-- Accounts: quail / acorn, wren / thistle, finch / poppy
-- Posts: the 3 lab posts plus 120 generated sample posts --- 123 posts, 3 pages
+ accounts: quail / acorn, wren / thistle, finch / poppy
+ posts: the 3 lab posts plus 120 generated sample posts --- 123 posts, 3 pages
