@@ -13,7 +13,7 @@ from db_create import initialize_database
 HERE = Path(__file__).resolve().parent
 PAGE_SIZE = 50
 
-# Every post query selects the same columns so all pages can share one post layout.
+# every post query selects the same columns so all pages can share one post layout
 POST_COLUMNS = (
     "SELECT messages.id AS id, messages.message AS message, "
     "messages.created_at AS created_at, messages.edited_at AS edited_at, "
@@ -71,7 +71,7 @@ def create_app(database_path="social.db"):
     def health():
         return {"status": "ready"}
 
-    # Home feed, with Pagination: 50 posts per page using LIMIT and OFFSET.
+    # home feed w pagination add-on - 50 posts per page using LIMIT, OFFSET.
     @app.get("/")
     def home(request: Request, page: int = 1):
         with connect(request) as db:
@@ -84,7 +84,7 @@ def create_app(database_path="social.db"):
             ).fetchall()
         return render(request, "index.html", {"messages": messages, "page": page, "pages": pages})
 
-    # Sign up
+    # sign up feature
     @app.get("/create_user")
     def create_user(request: Request):
         return render(request, "create_user.html")
@@ -111,7 +111,7 @@ def create_app(database_path="social.db"):
                           400)
         return RedirectResponse("/login", status_code=303)
 
-    # Log in
+    # log in feature
     @app.get("/login")
     def login(request: Request):
         return render(request, "login.html")
@@ -133,7 +133,7 @@ def create_app(database_path="social.db"):
         response.set_cookie("session", token, httponly=True, samesite="lax")
         return response
 
-    # Log out
+    # log out
     @app.get("/logout")
     def logout(request: Request):
         sessions.pop(request.cookies.get("session"), None)
@@ -141,7 +141,7 @@ def create_app(database_path="social.db"):
         response.delete_cookie("session")
         return response
 
-    # Post a message
+    # making a post
     @app.get("/create_message")
     def create_message(request: Request):
         if current_user(request) is None:
@@ -159,7 +159,7 @@ def create_app(database_path="social.db"):
             )
         return RedirectResponse("/", status_code=303)
 
-    # Feature: Edit and delete posts. Ownership is checked on the server.
+    # editing, deleting posts
     def own_message(request, message_id):
         """Return (message, None) if the signed-in member owns it, else (None, error page)."""
         user = current_user(request)
@@ -205,7 +205,7 @@ def create_app(database_path="social.db"):
             )
         return RedirectResponse("/", status_code=303)
 
-    # Feature: Profiles. Recent posts and a short description only the owner can edit.
+    # profiles feature
     @app.get("/users/{username}")
     def profile(request: Request, username: str):
         with connect(request) as db:
@@ -236,7 +236,7 @@ def create_app(database_path="social.db"):
             db.execute("UPDATE users SET bio = ? WHERE id = ?", (bio, user["id"]))
         return RedirectResponse(f"/users/{username}", status_code=303)
 
-    # Feature: Search with SQL LIKE, plus an optional filter by author.
+    # search with SQL LIKE
     @app.get("/search")
     def search(request: Request, q: str = "", author: str = ""):
         messages = None
