@@ -6,14 +6,12 @@
 <img src="{{ url_for('static', path='logo.svg') }}" alt="CMC Community Board logo" class="banner">
 
 {% for message in messages %}
-<article data-message-id="{{ message.id }}">
-  <p class="body">{{ message.message }}</p>
-  <p class="meta">
-    by <span class="author">{{ message.username }}</span>
-    (age {{ message.age }})
-    &middot;
-    <time datetime="{{ message.created_at }}">{{ message.created_at }}</time>
-  </p>
-</article>
+{% include "_post.html" %}
 {% endfor %}
+
+<nav class="pager">
+  {% if page > 1 %}<a href="{{ url_for('home') }}?page={{ page - 1 }}">Previous</a>{% endif %}
+  <span>Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}<a href="{{ url_for('home') }}?page={{ page + 1 }}">Next</a>{% endif %}
+</nav>
 {% endblock %}

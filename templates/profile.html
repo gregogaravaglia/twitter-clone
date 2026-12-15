@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ owner.username }}{% endblock %}
+{% block content %}
+<h2>{{ owner.username }}</h2>
+<p class="bio">{{ owner.bio }}</p>
+{% if is_owner %}
+<form method="post" action="{{ url_for('profile_bio', username=owner.username) }}" class="stack">
+  <label>Edit description <textarea name="bio" rows="3">{{ owner.bio }}</textarea></label>
+  <button type="submit">Save</button>
+</form>
+{% endif %}
+
+<h3>Recent posts</h3>
+{% for message in messages %}
+{% include "_post.html" %}
+{% endfor %}
+{% endblock %}
