@@ -1,77 +1,44 @@
-/* Shared styles for the message board. */
+
 body {
-    font-family: -apple-system, Helvetica, Arial, sans-serif;
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 1rem;
-    color: #1a1a1a;
-    background: #faf9f7;
-    line-height: 1.5;
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 0 10px;
 }
-
-header h1 {
-    color: #8c1515;
-    margin-bottom: 0.25rem;
-}
-
-nav {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid #8c1515;
-    margin-bottom: 1.25rem;
-}
-
+ 
 nav a {
-    color: #8c1515;
-    text-decoration: none;
-    font-weight: 600;
+    margin-right: 10px;
 }
-
-nav a:hover {
-    text-decoration: underline;
-}
-
-.banner {
-    width: 100%;
-    height: auto;
-    border-radius: 14px;
-    margin-bottom: 1.25rem;
-}
-
+ 
 article {
-    background: #ffffff;
-    border: 1px solid #e3e0da;
-    border-radius: 10px;
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.75rem;
+    border: 1px solid #ccc;
+    padding: 8px;
+    margin-bottom: 10px;
 }
-
-article .body {
-    font-size: 1.05rem;
-    margin: 0 0 0.4rem;
+ 
+.meta {
+    font-size: 14px;
+    color: gray;
 }
-
-article .meta {
-    font-size: 0.85rem;
-    color: #666;
-    margin: 0;
+ 
+.edited {
+    font-style: italic;
 }
-
-article .author {
-    font-weight: 600;
-    color: #8c1515;
+ 
+.actions form {
+    display: inline;
 }
-
-/* Styles for the project pages */
-article a.author { text-decoration: none; }
-.edited { color: #666; font-style: italic; }
-.actions { display: flex; gap: 0.75rem; margin-top: 0.4rem; font-size: 0.85rem; }
-.actions a { color: #8c1515; }
-.actions form { margin: 0; }
-.stack { display: flex; flex-direction: column; gap: 0.75rem; max-width: 420px; margin-bottom: 1rem; }
-.stack label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
-.stack button { align-self: flex-start; }
-.error { color: #8c1515; font-weight: 600; }
-.pager { justify-content: space-between; border-bottom: none; margin-top: 1rem; }
+ 
+label {
+    display: block;
+    margin-bottom: 8px;
+}
+ 
+.error {
+    color: red;
+}
+ 
+.pager a, .pager span {
+    margin-right: 10px;
+}
+ 
