@@ -1,15 +1,5 @@
-{% extends "base.html" %}
-{% block title %}Home{% endblock %}
-{% block content %}
-<h2>Latest messages</h2>
-
-{% for message in messages %}
-{% include "_post.html" %}
-{% endfor %}
-
-<nav class="pager">
-  {% if page > 1 %}<a href="{{ url_for('home') }}?page={{ page - 1 }}">Previous</a>{% endif %}
-  <span>Page {{ page }} of {{ pages }}</span>
-  {% if page < pages %}<a href="{{ url_for('home') }}?page={{ page + 1 }}">Next</a>{% endif %}
-</nav>
+{% extends "base.html" %} {% block title %}Home{% endblock %} {% block content %}
+Latest messages
+{% for message in messages %} {% include "_post.html" %} {% endfor %}
+{% if page > 1 %}Previous{% endif %} Page {{ page }} of {{ pages }} {% if page < pages %}Next{% endif %}
 {% endblock %}
